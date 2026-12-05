@@ -21,6 +21,7 @@ static const char col_gray3[]				= "#bbbbbb";	// font color
 static const char col_gray4[]				= "#eeeeee";	// current tag and current window font color
 static const char col_cyan[]				= "#005577";	// top bar second color (blue)
 static const char col_red[]					= "#770000";	// active window border color
+static const char col_root[]				= "#000000";	// root background  color
 static const char *colors[][4] = {
 	/*					fg			bg			border		*/
 	[SchemeNorm] = {	col_gray3,	col_gray1,	col_gray2	},
@@ -38,23 +39,19 @@ static const Rule rules[] = {
 	 *	WM_CLASS(STRING) = instance, class
 	 *	WM_NAME(STRING) = title
 	 */
-	/* class			instance 	title 		tags mask 	isfloating 	monitor border width */
-	{ NULL,				NULL, 		NULL,		0,			0,			-1,			-1 },
-	{ "Firefox",		NULL, 		NULL,		1 << 8, 	0,			-1,			-1 },
-	{ NULL,				NULL, 		"Ferdi",	1 << 9, 	0, 			-1,			-1 },
-	{ "Steam",			NULL, 		NULL, 		1 << 7, 	1, 			-1,			-1 }, // older steam
-	{ "steamwebhelper", NULL, 		NULL,		1 << 7, 	0, 			-1,			-1 }, // later steam
-	{ "Cadence", 		NULL, 		NULL, 		0,			1, 			-1,			-1 },
-	{ "SpeedCrunch", 	NULL, 		NULL, 		0,			1, 			-1,			-1 },
-	{ "Lingot", 		NULL,		NULL, 		0,			1, 			-1,			-1 },
-	{ "ROX-Filer",		NULL,		NULL, 		0, 			1, 			-1,			-1 },
-	{ NULL,				"Ripcord",	NULL, 		1 << 9, 	0, 			-1,			-1 },
-	{ "webamp-desktop", NULL,		NULL, 		0,			1, 			-1,			-1 },
-	{ "megasync",		NULL,		NULL, 		0,			1, 			-1,			-1 },
-	{ "Godot_Engine",   NULL,		NULL, 		0,			1, 			-1,			-1 },
-	{ "zenity", 		NULL,		NULL, 		0,			1, 			-1,			-1 },
-	{ "audacious",		NULL, 		NULL,		0,			0,			-1,			 0 },
-	{ "Audacious",		NULL, 		NULL,		0,			0,			-1,			 0 },
+	/* class			instance 	title 		tags mask 	isfloating 	monitor */
+	{ NULL,				NULL, 		NULL,		0,			0,			-1 },
+	{ NULL,				NULL, 		"Ferdi",	1 << 9, 	0, 			-1 },
+	{ "Steam",			NULL, 		NULL, 		1 << 7, 	1, 			-1 }, // older steam
+	{ "steamwebhelper", NULL, 		NULL,		1 << 7, 	0, 			-1 }, // later steam
+	{ "Cadence", 		NULL, 		NULL, 		0,			1, 			-1 },
+	{ "qalculate-qt", 	NULL, 		NULL, 		0,			1, 			-1 },
+	{ "Lingot", 		NULL,		NULL, 		0,			1, 			-1 },
+	{ "ROX-Filer",		NULL,		NULL, 		0, 			1, 			-1 },
+	{ NULL,				"Ripcord",	NULL, 		1 << 9, 	0, 			-1 },
+	{ "webamp-desktop", NULL,		NULL, 		0,			1, 			-1 },
+	{ "megasync",		NULL,		NULL, 		0,			1, 			-1 },
+	{ "zenity", 		NULL,		NULL, 		0,			1, 			-1 },
 };
 
 /* layout(s) */
@@ -84,7 +81,7 @@ static const Layout layouts[] = {
 #define SHCMD(cmd) { .v = (const char*[]){ "/bin/sh", "-c", cmd, NULL } }
 
 /* commands */
-static char dmenumon[2]			= "0"; /* component of dmenucmd, manipulated in spawn() */
+static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
 static const char *dmenucmd[]	= { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_cyan, "-sf", col_gray4, NULL };
 //static const char *termcmd[]	= { "alacritty", NULL };
 static const char *doccmd[] = { "/bin/sh", "-c", "$TERMINAL -e man dwm", NULL };
@@ -124,7 +121,7 @@ static const Key keys[] = {
 	{ MODKEY,						XK_space,	setlayout,			{0} }, // toggle between current and previous layout
 	//{ MODKEY|ShiftMask,				XK_space,  togglefloatin	g, {0} }, // toggle floating for a window (maybe better than making everything float?)
 	{ MODKEY|ShiftMask,				XK_f,		togglefullscr,  	{0} }, // toggle fullscreen mode
-	//{ MODKEY,						XK_0,		view,				{.ui = ~0 } }, // show all windows
+	{ MODKEY,						XK_a,		view,				{.ui = ~0 } }, // show all windows
 	{ MODKEY|ShiftMask,				XK_0,		tag,				{.ui = ~0 } }, // fix to mod+shift+0 (I think xd)
 
 	// shift focus between monitors and move windows between them
